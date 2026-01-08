@@ -1,0 +1,57 @@
+#The project completed its first demo run on January 8, 2026. 
+#This project is therefore dedicated to commemorating the 50th anniversary of the passing of Premier Zhou.
+#Named TGP (The Greatest Prime Minister – The Greatest Project).
+
+# 
+
+这是一个个人使用的求职助手 Demo 项目，功能目标：
+
+- 通过上传简历 + 多轮对话，构建个人“用户画像”
+- 使用 LLM + LangChain + Chrome MCP，在浏览器中自动：
+  - 打开招聘网站（当前支持：NVIDIA 中国站）
+  - 搜索中国地区的岗位
+  - 尝试自动投递匹配岗位
+- 将已投递过的岗位记录到本地 JSON 文件，避免重复投递
+
+> ⚠️ 本项目只用于**个人实验/学习**，请勿在真实大量投递环境中无脑全自动使用。
+
+---
+
+
+## 运行环境：
+确保python版本为3.11或以上
+安装requirements.txt
+确保安装了chrome-mcp- tools（具体参考 https://github.com/ChromeDevTools/chrome-devtools-mcp.git）
+
+## 目录结构（核心部分）
+###请务必确保logs/下有个全量版的用户画像并且命名为profile_full.md
+
+```text
+job-ass/
+├── app.py                  # Flask 后端入口（API + 路由）
+├── app_logger.py           # 日志初始化与模型调用日志写入
+├── config.py               # 读取 .env（模型、API Key、Base URL 等）
+├── profile_agent.py        # 简历画像/分析
+├── templates/
+│   └── index.html          # 前端页面（聊天、上传、自动投递按钮）
+├── tools/
+│   ├── job_sites.py        # 站点配置 + 通用/站点专属 prompt 片段
+│   ├── wait_tool.py        # 等待/超时相关的工具封装
+│   ├── apply_agent.py      # 申请流程相关的 Agent 逻辑
+│   ├── judge_agent.py      # 岗位匹配/判定相关 Agent
+│   ├── async_runner.py     # 异步运行/调度封装
+│   ├── print_mcp_tools.py  # MCP 工具列表/调试输出
+│   └── nv_desc.py          # NVIDIA 站点提示片段（示例/备用）
+├── logs/
+│   ├── app.log                     # 运行日志
+│   ├── applied_jobs.jsonl          # 已投递岗位记录（机器读）
+│   ├── applied_jobs_readable.jsonl # 已投递岗位记录（便于查看）
+│   └── profile_full.md             # 最新上传的全文画像（可选）
+├── requirements.txt
+├── README                          # 本说明
+
+
+## 程序运行：
+请确保在新的终端下保持chrome常开：/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-profile-stable
+程序运行python app.py 
+
